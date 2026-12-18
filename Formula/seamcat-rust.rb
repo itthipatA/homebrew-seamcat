@@ -1,43 +1,39 @@
-# Homebrew formula for seamcat-rust (tap: itthipatA/seamcat).
-# Source-build formula: clones the private repo at the release tag using the
-# user's own GitHub credentials (gh/git credential helper), builds in
-# Homebrew's isolated build dir (cleaned up afterwards — no target/ left in
-# the Cellar), and installs bin + web + workspace into libexec with a
-# `seamcat-rust` wrapper on PATH.
+# Homebrew formula for seamcat-rust (public tap: itthipatA/seamcat).
+# Binary-distribution formula: downloads the release tarball from the public
+# seamcat-rust-releases repo — no source build, no Rust toolchain needed.
 class SeamcatRust < Formula
   desc "SEAMCAT Monte Carlo interference study server (unofficial Rust port)"
-  homepage "https://github.com/itthipatA/seamcat-rust"
-  url "https://github.com/itthipatA/seamcat-rust.git", tag: "v0.1.0", revision: "0516f9964a8f500fa214802164369f52ef6d5b13"
-  license "SEE LICENSE IN README.md"
-  depends_on "rust" => :build
+  homepage "https://github.com/itthipatA/seamcat-rust-releases"
+  version "0.1.0"
+  license :cannot_represent
+
+  on_macos do
+    on_arm do
+      url "https://github.com/itthipatA/seamcat-rust-releases/releases/download/v0.1.0/seamcat-rust-v0.1.0-macos-arm64.tar.gz"
+      sha256 "053a179b3f329f24c15c5ff7666bc5d0103f4d36428ab7ee3382bfbd13b56bb0"
+    end
+    on_intel do
+      url "https://github.com/itthipatA/seamcat-rust-releases/releases/download/v0.1.0/seamcat-rust-v0.1.0-macos-x64.tar.gz"
+      sha256 "MACOS_X64_SHA256_HERE"
+    end
+  end
+
+  on_linux do
+    on_intel do
+      url "https://github.com/itthipatA/seamcat-rust-releases/releases/download/v0.1.0/seamcat-rust-v0.1.0-linux-x64.tar.gz"
+      sha256 "LINUX_X64_SHA256_HERE"
+    end
+  end
 
   def install
-    system "cargo", "build", "--release", "-p", "seamcat-server"
     libexec.mkpath
     (libexec/"bin").mkpath
-    (libexec/"bin").install "target/release/seamcat-server"
-    # Wrapper lives next to the binary so it resolves web/workspace siblings.
-    (libexec/"bin/seamcat-rust").write <<~SH
-      #!/bin/sh
-      set -eu
-      ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-      if [ -z "${SEAMCAT_WEB_DIR:-}" ]; then export SEAMCAT_WEB_DIR="$ROOT/web"; fi
-      if [ -z "${SEAMCAT_WORKSPACE_DIR:-}" ]; then export SEAMCAT_WORKSPACE_DIR="$ROOT/workspace"; fi
-      case "${1:-}" in
-        update)
-          if command -v brew >/dev/null 2>&1; then brew update && brew upgrade seamcat-rust; else echo "brew not found" >&2; exit 1; fi ;;
-        --version) echo "seamcat-rust #{version}" ;;
-        --help) echo "seamcat-rust #{version} — start: seamcat-rust | update: seamcat-rust update | stop: Ctrl-C" ;;
-        "") exec "$ROOT/bin/seamcat-server" ;;
-        *) echo "Unknown command: $1" >&2; exit 2 ;;
-      esac
-    SH
+    (libexec/"bin").install "bin/seamcat-server"
+    (libexec/"bin/seamcat-rust").install "bin/seamcat-rust"
     chmod 0755, libexec/"bin/seamcat-rust"
-    (libexec/"web").mkpath
-    (libexec/"web").install Dir["apps/web/*"]
-    (libexec/"workspace").mkpath
-    (libexec/"workspace").install Dir["crates/seamcat-persistence/tests/fixtures/*.sws"]
-    (libexec/"VERSION").write "#{version}\n"
+    libexec.install "web"
+    libexec.install "workspace"
+    libexec.install "VERSION"
     (bin/"seamcat-rust").write <<~SH
       #!/bin/sh
       exec "#{libexec}/bin/seamcat-rust" "$@"
