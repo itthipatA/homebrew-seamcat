@@ -8,17 +8,14 @@ class SeamcatRust < Formula
   license :cannot_represent
   depends_on macos: :ventura
 
-  on_macos do
-    on_arm do
-      url "https://github.com/itthipatA/seamcat-rust-releases/releases/download/v0.1.0/seamcat-rust-v0.1.0-macos-arm64.tar.gz"
-      sha256 "053a179b3f329f24c15c5ff7666bc5d0103f4d36428ab7ee3382bfbd13b56bb0"
-    end
-    on_intel do
-      url "https://github.com/itthipatA/seamcat-rust-releases/releases/download/v0.1.0/seamcat-rust-v0.1.0-macos-x64.tar.gz"
-      sha256 "fc43466739e31d5514c130f4fdc3a4b26829c88c77e5f6a421253963a28418de"
-    end
-    # linux-x64 block is added once that asset is mirrored (see docs/release-install.md).
+  url "https://github.com/itthipatA/seamcat-rust-releases/releases/download/v0.1.0/seamcat-rust-v0.1.0-macos-arm64.tar.gz"
+  sha256 "053a179b3f329f24c15c5ff7666bc5d0103f4d36428ab7ee3382bfbd13b56bb0"
+
+  on_intel do
+    url "https://github.com/itthipatA/seamcat-rust-releases/releases/download/v0.1.0/seamcat-rust-v0.1.0-macos-x64.tar.gz"
+    sha256 "fc43466739e31d5514c130f4fdc3a4b26829c88c77e5f6a421253963a28418de"
   end
+  # linux-x64 block is added once that asset is mirrored (see docs/release-install.md).
 
   def install
     libexec.mkpath
