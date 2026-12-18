@@ -12,17 +12,8 @@ class SeamcatRust < Formula
       url "https://github.com/itthipatA/seamcat-rust-releases/releases/download/v0.1.0/seamcat-rust-v0.1.0-macos-arm64.tar.gz"
       sha256 "053a179b3f329f24c15c5ff7666bc5d0103f4d36428ab7ee3382bfbd13b56bb0"
     end
-    on_intel do
-      url "https://github.com/itthipatA/seamcat-rust-releases/releases/download/v0.1.0/seamcat-rust-v0.1.0-macos-x64.tar.gz"
-      sha256 "MACOS_X64_SHA256_HERE"
-    end
-  end
-
-  on_linux do
-    on_intel do
-      url "https://github.com/itthipatA/seamcat-rust-releases/releases/download/v0.1.0/seamcat-rust-v0.1.0-linux-x64.tar.gz"
-      sha256 "LINUX_X64_SHA256_HERE"
-    end
+    # macos-x64 / linux-x64 blocks are added once those assets are mirrored
+    # to the public releases repo (see docs/release-install.md).
   end
 
   def install
