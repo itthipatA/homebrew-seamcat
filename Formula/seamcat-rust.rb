@@ -8,11 +8,11 @@ class SeamcatRust < Formula
   license :cannot_represent
 
   url "https://github.com/itthipatA/seamcat-rust-releases/releases/download/v0.1.0/seamcat-rust-v0.1.0-macos-arm64.tar.gz"
-  sha256 "053a179b3f329f24c15c5ff7666bc5d0103f4d36428ab7ee3382bfbd13b56bb0"
+  sha256 "01f66a2240b2afc0d34a60cf411cd565868ca0e7bd54d1cf970919a2b824d6e3"
 
   on_intel do
     url "https://github.com/itthipatA/seamcat-rust-releases/releases/download/v0.1.0/seamcat-rust-v0.1.0-macos-x64.tar.gz"
-    sha256 "fc43466739e31d5514c130f4fdc3a4b26829c88c77e5f6a421253963a28418de"
+    sha256 "1ba7012a6a178bb0c117d03a84867fdf8219fb3dad2263822596f92025927dc6"
   end
 
   on_linux do
